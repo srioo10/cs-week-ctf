@@ -4,7 +4,7 @@
 
 Eleven original CTF challenges with player files, writeups and solve scripts that CI runs on every push.
 
-A jeopardy-style CTF I designed and ran for **CS Week at IIITDM Kancheepuram**, with the campus Cybersecurity Club.
+A jeopardy-style capture-the-flag (CTF) contest I designed and ran for **CS Week at IIITDM Kancheepuram**, with the campus Cybersecurity Club.
 I wrote every challenge, set up the CTFd platform, and ran the event. 19 participants, 300+ flag submissions.
 
 This repo has the player files, a writeup for each challenge, and a solve script for every one that can be solved offline, written so someone new to CTFs can follow along.
@@ -13,7 +13,7 @@ This repo has the player files, a writeup for each challenge, and a solve script
 NN-challenge-name/
 ├── WRITEUP.md   ← what it is, how to crack it, what to take away
 ├── files/       ← exactly what players downloaded from CTFd
-└── solve/       ← a short script that solves it (or reproduces the key steps)
+└── solve/       ← a short script that solves it (or reproduces the key steps; Lost Original has none, it needs a web image search)
 ```
 
 ## Challenges
@@ -34,11 +34,11 @@ NN-challenge-name/
 
 Flags are in each writeup, so if you want to try a challenge cold, open only its `files/` folder first.
 
-Solve counts are from the CTFd stats at the end of the event. Four challenges (Replay, Deleted Scenes, Dvorak Typist, Paper Trail) have decoy flags on purpose; the writeups explain how to tell them apart.
+Solve counts are from the CTFd stats at the end of the event; 0 means no player solved it during the event, the writeup and solve script still work. Four challenges (Replay, Deleted Scenes, Dvorak Typist, Paper Trail) have decoy flags on purpose; the writeups explain how to tell them apart.
 
 ## Running the solve scripts
 
-Plain Python 3 plus a couple of standard tools:
+Python 3, two pip packages and a few standard command-line tools:
 
 ```bash
 pip install pycryptodome scapy
@@ -54,7 +54,7 @@ To check them all at once:
 ./check_solves.sh
 ```
 
-It runs every solve script and checks that its output contains the flag from that challenge's writeup. Ten of the eleven run offline and take about 20 seconds together, most of it the meet-in-the-middle search in Twice as safe. Lost Original is skipped because its answer comes from a reverse image search on the web, not from the file. The same script runs in GitHub Actions on every push.
+It runs every solve script and checks that its output contains the flag from that challenge's writeup. Ten of the eleven run offline and take about 16 seconds together, about half of it the meet-in-the-middle search in Twice as safe. Lost Original is skipped because its answer comes from a reverse image search on the web, not from the file. The same script runs in GitHub Actions on every push.
 
 ## License
 
