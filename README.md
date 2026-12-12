@@ -1,9 +1,13 @@
 # CS Week CTF: challenges and writeups
 
+[![solves](https://github.com/srioo10/cs-week-ctf/actions/workflows/solves.yml/badge.svg)](https://github.com/srioo10/cs-week-ctf/actions/workflows/solves.yml)
+
+Eleven original CTF challenges with player files, writeups and solve scripts that CI runs on every push.
+
 A jeopardy-style CTF I designed and ran for **CS Week at IIITDM Kancheepuram**, with the campus Cybersecurity Club.
 I wrote every challenge, set up the CTFd platform, and ran the event. 19 participants, 300+ flag submissions.
 
-This repo has the player files, a writeup, and a solve script for each challenge, written so someone new to CTFs can follow along.
+This repo has the player files, a writeup for each challenge, and a solve script for every one that can be solved offline, written so someone new to CTFs can follow along.
 
 ```
 NN-challenge-name/
@@ -14,7 +18,7 @@ NN-challenge-name/
 
 ## Challenges
 
-| # | Challenge | Category | Points | Solves | Technique |
+| # | Challenge | Category | Points | Solves | The idea |
 |---|-----------|----------|-------:|-------:|-----------|
 | 01 | [Speedy RSA](01-speedy-rsa/WRITEUP.md) | Crypto | 250 | 2 | Wiener's attack on a small private exponent |
 | 02 | [Replay](02-replay/WRITEUP.md) | Misc | 50 | 14 | Reading a plaintext Telnet session from a pcap |
@@ -28,20 +32,29 @@ NN-challenge-name/
 | 10 | [Lost Original](10-lost-original/WRITEUP.md) | OSINT | 250 | 7 | Reverse image search on a disguised photo |
 | 11 | [Paper Trail](11-paper-trail/WRITEUP.md) | OSINT | 300 | 5 | Recovering an earlier PDF revision |
 
-
 Flags are in each writeup, so if you want to try a challenge cold, open only its `files/` folder first.
 
 Solve counts are from the CTFd stats at the end of the event. Four challenges (Replay, Deleted Scenes, Dvorak Typist, Paper Trail) have decoy flags on purpose; the writeups explain how to tell them apart.
 
 ## Running the solve scripts
 
-Plain Python 3 plus a couple of standard tools. Run each script from inside its own `solve/` folder.
+Plain Python 3 plus a couple of standard tools:
 
 ```bash
 pip install pycryptodome scapy
 sudo apt install e2fsprogs poppler-utils     # debugfs, pdftotext/pdfinfo
 # sudo dnf install e2fsprogs poppler-utils   # Fedora
 ```
+
+Run a single script from inside its own `solve/` folder, for example `cd 06-shifting-sands/solve && python3 vigenere.py`.
+
+To check them all at once:
+
+```bash
+./check_solves.sh
+```
+
+It runs every solve script and checks that its output contains the flag from that challenge's writeup. Ten of the eleven run offline and take about 20 seconds together, most of it the meet-in-the-middle search in Twice as safe. Lost Original is skipped because its answer comes from a reverse image search on the web, not from the file. The same script runs in GitHub Actions on every push.
 
 ## License
 
