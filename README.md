@@ -38,7 +38,7 @@ Solve counts are from the CTFd stats at the end of the event; 0 means no player 
 
 ## Running the solve scripts
 
-Python 3, two pip packages and a few standard command-line tools:
+Python 3 (CI uses 3.12), two pip packages and a few standard command-line tools:
 
 ```bash
 pip install pycryptodome scapy
@@ -55,6 +55,23 @@ To check them all at once:
 ```
 
 It runs every solve script and checks that its output contains the flag from that challenge's writeup. Ten of the eleven run offline and take about 16 seconds together, about half of it the meet-in-the-middle search in Twice as safe. Lost Original is skipped because its answer comes from a reverse image search on the web, not from the file. The same script runs in GitHub Actions on every push.
+
+## Running it again in CTFd
+
+There is no CTFd backup file in this repo, so CTFd's Backup → Import page cannot load it. Adding the eleven challenges by hand takes about fifteen minutes. For each challenge, in CTFd go to Admin Panel → Challenges → + and pick the standard type. Then, from its `WRITEUP.md`:
+
+- **Name, category and value**: the title and the line under it (for example "Misc · 50 points").
+- **Message**: the quoted paragraph near the top. That is the description players saw.
+- **Flag**: the `Flag:` line, as a static flag. Mark the Lost Original flag case insensitive, as its writeup says.
+- **Files**: upload everything in that challenge's `files/` folder.
+
+Do not add the decoy flags as flags. Set each challenge to visible when you are ready. The [CTFd docs on creating challenges](https://docs.ctfd.io/tutorials/challenges/creating-challenges/) show the same steps with screenshots.
+
+The writeups and solve scripts sit next to the player files, so if you host these for others, give out only the `files/` folders.
+
+## Status
+
+Version 1.0.0. The event is over and the challenges will not change. See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
