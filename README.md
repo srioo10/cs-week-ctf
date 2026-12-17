@@ -71,7 +71,7 @@ The writeups and solve scripts sit next to the player files, so if you host thes
 
 ## Status
 
-Version 1.0.0. The event is over and the challenges will not change. See [CHANGELOG.md](CHANGELOG.md).
+The event is over and the challenges will not change.
 
 ## License
 
